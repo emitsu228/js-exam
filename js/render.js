@@ -18,3 +18,18 @@ export function renderProducts(products) {
         `;
     });
 }
+
+const detailsContent = document.querySelector("#details-content");
+
+export function renderDetails(product) {
+    detailsContent.innerHTML = `
+        <img src="${product.thumbnail || ""}" alt="">
+        <h2>${product.title || "Без названия"}</h2>
+        <p>Цена: ${product.price ?? 0} $</p>
+        <p>Рейтинг: ${product.rating ?? 0}</p>
+        <p>Описание: ${product.description || "Нет описания"}</p>
+        <p>Бренд: ${product.brand || "Не указан"}</p>
+        <p>Категория: ${product.category || "Не указана"}</p>
+        <p>Остаток: ${product.stock ?? 0}</p>
+    `;
+}

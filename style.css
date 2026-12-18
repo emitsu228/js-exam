@@ -33,3 +33,35 @@ main {
     height: 180px;
     object-fit: contain;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+#details {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#details img {
+    width: 100%;
+    max-width: 300px;
+}
+
+button {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #555;
+}
+
+.card:hover {
+    box-shadow: 0 0 10px #ccc;
+}
