@@ -16,6 +16,10 @@ export function renderProducts(products) {
                 <p>Рейтинг: ${product.rating}</p>
             </div>
         `;
+        if (products.length === 0) {
+        container.textContent = "Ничего не найдено";
+        return;
+        }
     });
 }
 
@@ -32,4 +36,16 @@ export function renderDetails(product) {
         <p>Категория: ${product.category || "Не указана"}</p>
         <p>Остаток: ${product.stock ?? 0}</p>
     `;
+}
+
+export function renderCategories(categories) {
+    const select = document.querySelector("#category");
+
+    categories.forEach(function (category) {
+        select.innerHTML += `
+            <option value="${category.slug}">
+                ${category.name}
+            </option>
+        `;
+    });
 }

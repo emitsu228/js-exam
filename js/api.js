@@ -24,3 +24,39 @@ export async function getProduct(id) {
 
     return await response.json();
 }
+
+export async function searchProducts(query) {
+    const response = await fetch(
+        URL + "/search?q=" + encodeURIComponent(query) + "&limit=30"
+    );
+
+    if (!response.ok) {
+        throw new Error("Ошибка поиска");
+    }
+
+    const data = await response.json();
+    return data.products;
+}
+
+export async function getCategories() {
+    const response = await fetch(URL + "/categories");
+
+    if (!response.ok) {
+        throw new Error("Ошибка загрузки категорий");
+    }
+
+    return await response.json();
+}
+
+export async function getCategoryProducts(category) {
+    const response = await fetch(
+        URL + "/category/" + encodeURIComponent(category) + "?limit=0"
+    );
+
+    if (!response.ok) {
+        throw new Error("Ошибка загрузки категории");
+    }
+
+    const data = await response.json();
+    return data.products;
+}

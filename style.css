@@ -65,3 +65,22 @@ button:hover {
 .card:hover {
     box-shadow: 0 0 10px #ccc;
 }
+
+#controls {
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#search {
+    width: 250px;
+}
+
+#count {
+    color: #555;
+}
